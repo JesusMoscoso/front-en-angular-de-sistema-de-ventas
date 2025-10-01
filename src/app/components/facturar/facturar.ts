@@ -1,29 +1,23 @@
 import { Component, OnInit } from '@angular/core';
 import { ClienteService } from '../../services/cliente.service';
+import { ProductoService } from '../../services/producto.service';
 import { Cliente } from '../../models/cliente';
+import { Producto } from '../../models/producto';
 import { FacturaDto } from '../../interfaces/factura-dto';
 import { DetallesDto } from '../../interfaces/detalles-dto';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Producto } from '../../models/producto';
-import { ProductoService } from '../../services/producto.service';
 
 @Component({
   selector: 'app-facturar',
   imports: [CommonModule, FormsModule],
   templateUrl: './facturar.html',
-  styleUrl: './facturar.css',
+  styleUrls: ['./facturar.css'],
 })
 export class Facturar implements OnInit {
-  constructor(
-    private clienteService: ClienteService,
-    private productoService: ProductoService
-  ) {}
-
   clientes: Cliente[] = [];
   productos: Producto[] = [];
 
-  //hacer una factura
   factura: FacturaDto = {
     fecha: new Date(),
     tipoPago: '',
@@ -31,13 +25,18 @@ export class Facturar implements OnInit {
     detalles: [],
   };
 
-  //hacer un detalle
+  // detalle temporal para selección
   detalle: DetallesDto = {
     facturaId: 0,
     productoId: 0,
     precio: 0,
     cantidad: 0,
   };
+
+  constructor(
+    private clienteService: ClienteService,
+    private productoService: ProductoService
+  ) {}
 
   ngOnInit(): void {
     this.clienteService.obtenerClientes().subscribe({
@@ -47,11 +46,11 @@ export class Facturar implements OnInit {
 
     this.productoService.obtenerProductos().subscribe({
       next: (productos) => (this.productos = productos),
-      error: (err) => console.error('Error al obtener los prosuctos', err),
+      error: (err) => console.error('Error al obtener productos', err),
     });
   }
 
-  //modal de cliente
+  // Selección de cliente
   seleccionarCliente(cliente: Cliente) {
     this.factura.clienteId = cliente.id;
   }
@@ -61,8 +60,7 @@ export class Facturar implements OnInit {
     return cliente ? `${cliente.nombre} ${cliente.apellido}` : '';
   }
 
-  //modal de productos
-  //modal de cliente
+  // Selección de producto
   seleccionarProducto(producto: Producto) {
     this.detalle.productoId = producto.id;
   }
@@ -72,5 +70,34 @@ export class Facturar implements OnInit {
       (p) => p.id === this.detalle.productoId
     );
     return producto ? producto.nombre : '';
+  }
+
+  getNombreProducto(id: number): string {
+    const producto = this.productos.find((p) => p.id === id);
+    return producto ? producto.nombre : '';
+  }
+
+  // Agregar producto a la lista de detalles
+  agregarProducto(cantidadInput: HTMLInputElement) {
+    if (!this.detalle.productoId) return;
+
+    const cantidad = parseInt(cantidadInput.value, 10);
+    if (cantidad <= 0) return;
+
+    const producto = this.productos.find(
+      (p) => p.id === this.detalle.productoId
+    );
+    if (!producto) return;
+
+    this.factura.detalles.push({
+      facturaId: 0,
+      productoId: producto.id,
+      precio: producto.precio,
+      cantidad,
+    });
+
+    // limpiar selección
+    this.detalle.productoId = 0;
+    cantidadInput.value = '1';
   }
 }
