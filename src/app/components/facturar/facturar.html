@@ -1,0 +1,165 @@
+<form>
+  <div class="container mt-4 w-75">
+    <div class="row mb-3">
+      <!-- Fecha -->
+      <div class="col-4">
+        <label class="form-label">Fecha</label>
+        <input
+          type="text"
+          class="form-control"
+          [value]="factura.fecha | date : 'yyyy-MM-dd'"
+          readonly
+        />
+      </div>
+
+      <!-- Cliente -->
+      <div class="col-4">
+        <label class="form-label">Cliente</label>
+        <div class="d-flex">
+          <input
+            type="text"
+            class="form-control me-2"
+            [value]="getClienteSeleccionado()"
+            readonly
+          />
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalClientes"
+          >
+            Seleccionar
+          </button>
+        </div>
+      </div>
+
+      <!-- Tipo de Pago -->
+      <div class="col-4">
+        <label class="form-label">Tipo de Pago</label>
+        <select
+          class="form-select"
+          [(ngModel)]="factura.tipoPago"
+          name="tipoPago"
+        >
+          <option value="">Seleccione...</option>
+          <option value="efectivo">Efectivo</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="transferencia">Transferencia</option>
+        </select>
+      </div>
+    </div>
+
+    <!--detalle-->
+    <div class="row mb-3">
+      <!-- Producto -->
+      <div class="col-4">
+        <label class="form-label">Seleccione el producto</label>
+        <div class="d-flex">
+          <input
+            type="text"
+            class="form-control me-2"
+            [value]="getProductoSeleccionado()"
+            readonly
+          />
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalProductos"
+          >
+            Seleccionar
+          </button>
+        </div>
+      </div>
+
+      <!--cantidad-->
+       <!-- Tipo de Pago -->
+      <div class="col-4">
+        <label class="form-label">Tipo de Pago</label>
+        <select
+          class="form-select"
+          [(ngModel)]="factura.tipoPago"
+          name="tipoPago"
+        >
+          <option value="">Seleccione...</option>
+          <option value="efectivo">Efectivo</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="transferencia">Transferencia</option>
+        </select>
+      </div>
+      
+    </div>
+  </div>
+</form>
+
+<!-- Modal Clientes -->
+<div
+  class="modal fade"
+  id="modalClientes"
+  tabindex="-1"
+  aria-labelledby="modalClientesLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalClientesLabel">Seleccionar Cliente</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Cerrar"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li
+            *ngFor="let cliente of clientes"
+            class="list-group-item list-group-item-action"
+            (click)="seleccionarCliente(cliente)"
+            data-bs-dismiss="modal"
+          >
+            {{ cliente.nombre }} {{ cliente.apellido }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--modal de productos-->
+<div
+  class="modal fade"
+  id="modalProductos"
+  tabindex="-1"
+  aria-labelledby="modalProductosLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalClientesLabel">
+          Seleccionar Producto
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Cerrar"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li
+            *ngFor="let producto of productos"
+            class="list-group-item list-group-item-action"
+            (click)="seleccionarProducto(producto)"
+            data-bs-dismiss="modal"
+          >
+            {{ producto.nombre }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

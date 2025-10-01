@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Lista de Clientes</h2>
+
+  <button class="btn btn-primary m-4" [routerLink]="'/newCliente'">
+    Nuevo cliente
+  </button>
+
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Teléfono</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cliente of clientes">
+        <td>{{ cliente.id }}</td>
+        <td>{{ cliente.nombre }}</td>
+        <td>{{ cliente.apellido }}</td>
+        <td>{{ cliente.telefono }}</td>
+      </tr>
+      <tr *ngIf="clientes.length === 0">
+        <td colspan="4" class="text-center">No hay clientes registrados</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,102 @@
+<div class="container mt-4">
+  <form (ngSubmit)="onSubmit()" class="p-4 border rounded shadow-sm bg-light">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre del Producto</label>
+      <input
+        type="text"
+        id="nombre"
+        [(ngModel)]="producto.nombre"
+        name="nombre"
+        class="form-control"
+        placeholder="Ingrese el nombre"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="precio" class="form-label">Precio</label>
+      <input
+        type="number"
+        id="precio"
+        [(ngModel)]="producto.precio"
+        name="precio"
+        class="form-control"
+        placeholder="Ingrese el precio"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="imagen" class="form-label">URL Imagen</label>
+      <input
+        type="text"
+        id="imagen"
+        [(ngModel)]="producto.imagen"
+        name="imagen"
+        class="form-control"
+        placeholder="https://ejemplo.com/imagen.png"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Categoría</label>
+      <div class="d-flex">
+        <input
+          type="text"
+          class="form-control me-2"
+          [value]="getCategoriaSeleccionada()"
+          readonly
+        />
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#modalCategorias"
+        >
+          Seleccionar
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+      Guardar Producto
+    </button>
+  </form>
+</div>
+
+
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="modalCategorias"
+  tabindex="-1"
+  aria-labelledby="modalCategoriasLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalCategoriasLabel">Seleccionar Categoría</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Cerrar"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li
+            *ngFor="let cat of categorias"
+            class="list-group-item list-group-item-action"
+            (click)="seleccionarCategoria(cat)"
+            data-bs-dismiss="modal"
+          >
+            {{ cat.nombre }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

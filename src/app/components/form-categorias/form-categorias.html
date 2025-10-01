@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <form (ngSubmit)="onSubmit()" class="p-4 border rounded shadow-sm bg-light">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre de la categoria</label>
+      <input
+        type="text"
+        id="nombre"
+        [(ngModel)]="categoria.nombre"
+        name="nombre"
+        class="form-control"
+        placeholder="Ingrese el nombre"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+      Guardar categoria
+    </button>
+  </form>
+</div>
+
